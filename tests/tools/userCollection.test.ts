@@ -1841,8 +1841,8 @@ describe('User Collection Tools', () => {
                   properties: {
                     username: { type: 'string', minLength: 1 },
                     folder_id: { type: 'integer', minimum: 0, maximum: 9007199254740991 },
-                    release_id: { anyOf: [{ type: 'number' }, { type: 'string' }] },
-                    instance_id: { anyOf: [{ type: 'number' }, { type: 'string' }] },
+                    release_id: { type: ['number', 'string'] },
+                    instance_id: { type: ['number', 'string'] },
                     field_id: { type: 'number' },
                     value: { type: 'string' },
                   },
