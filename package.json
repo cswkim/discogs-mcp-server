@@ -45,7 +45,7 @@
     "version:check": "node .github/scripts/check-version.js",
     "version:sync": "node scripts/sync-version.js",
     "changeset:version": "changeset version && pnpm version:sync && git add src/version.ts && git commit --amend --no-edit",
-    "changeset:tag": "changeset tag"
+    "changeset:tag": "changeset git-tag"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",
