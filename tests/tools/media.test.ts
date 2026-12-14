@@ -34,6 +34,12 @@ describe('Media Tools', () => {
             tools: [
               {
                 name: 'fetch_image',
+                annotations: {
+                  readOnlyHint: true,
+                  destructiveHint: false,
+                  idempotentHint: true,
+                  openWorldHint: true,
+                },
                 description: 'Fetch an image by URL',
                 inputSchema: {
                   $schema: 'http://json-schema.org/draft-07/schema#',
