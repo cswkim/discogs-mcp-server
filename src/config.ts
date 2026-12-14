@@ -4,6 +4,15 @@ import { VERSION } from './version.js';
 // Load environment variables from .env file
 dotenv.config();
 
+/**
+ * Parse an environment variable as a positive integer, falling back to a default
+ * when it is unset or not a positive integer (e.g. "abc", "0", "-5")
+ */
+export function parsePositiveInt(value: string | undefined, fallback: number): number {
+  const parsed = Number(value);
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
+}
+
 // Discogs API configuration
 export const config = {
   discogs: {
@@ -11,6 +20,7 @@ export const config = {
     /* Some MCP clients can't handle large amounts of data.
      * The client may explicitly request more at their own peril. */
     defaultPerPage: 5,
+    requestTimeoutMs: parsePositiveInt(process.env.DISCOGS_REQUEST_TIMEOUT_MS, 30000),
     mediaType: process.env.DISCOGS_MEDIA_TYPE || 'application/vnd.discogs.v2.discogs+json',
     personalAccessToken: process.env.DISCOGS_PERSONAL_ACCESS_TOKEN,
     userAgent: process.env.DISCOGS_USER_AGENT || `DiscogsMCPServer/${VERSION}`,
