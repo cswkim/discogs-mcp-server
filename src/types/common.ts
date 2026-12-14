@@ -96,18 +96,19 @@ export const PaginatedResponseWithObjectSchema = <T extends z.ZodType, K extends
   });
 
 /**
+ * Schema for pagination query parameters, for endpoints that can't be sorted
+ */
+export const PaginationParamsSchema = z.object({
+  page: z.number().int().min(1).optional(),
+  per_page: z.number().int().min(1).max(100).optional(),
+});
+
+/**
  * Schema for query parameters that include both pagination and sorting
  * @param validSortKeys An array of valid sort keys for the specific endpoint
  */
-export const QueryParamsSchema = <T extends readonly [string, ...string[]]>(
-  validSortKeys: T = [] as unknown as T,
-) =>
-  z.object({
-    // Pagination
-    page: z.number().int().min(1).optional(),
-    per_page: z.number().int().min(1).max(100).optional(),
-
-    // Sorting
+export const QueryParamsSchema = <T extends readonly [string, ...string[]]>(validSortKeys: T) =>
+  PaginationParamsSchema.extend({
     sort: z.enum(validSortKeys).optional(),
     sort_order: z.enum(['asc', 'desc']).optional(),
   });

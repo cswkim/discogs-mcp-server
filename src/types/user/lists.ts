@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { PaginatedResponseSchema, QueryParamsSchema, UsernameInputSchema } from '../common.js';
+import { PaginatedResponseSchema, PaginationParamsSchema, UsernameInputSchema } from '../common.js';
 
 /**
  * Schema for a user's list item
@@ -18,7 +18,7 @@ export const UserListItemSchema = z.object({
 /**
  * Schema for lists query parameters
  */
-export const UserListsParamsSchema = UsernameInputSchema.merge(QueryParamsSchema());
+export const UserListsParamsSchema = UsernameInputSchema.merge(PaginationParamsSchema);
 
 /**
  * Schema for paginated user lists response

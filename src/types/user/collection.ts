@@ -1,5 +1,10 @@
 import { z } from 'zod';
-import { PaginatedResponseSchema, QueryParamsSchema, UsernameInputSchema } from '../common.js';
+import {
+  PaginatedResponseSchema,
+  PaginationParamsSchema,
+  QueryParamsSchema,
+  UsernameInputSchema,
+} from '../common.js';
 import { BasicInformationSchema, ReleaseIdParamSchema } from '../release.js';
 
 /**
@@ -112,7 +117,7 @@ export const UserCollectionReleaseAddedSchema = z.object({
  * Schema for a Discogs user collection release parameters
  */
 export const UserCollectionReleaseParamsSchema = UsernameInputSchema.merge(
-  ReleaseIdParamSchema.merge(QueryParamsSchema()),
+  ReleaseIdParamSchema.merge(PaginationParamsSchema),
 );
 
 /**
