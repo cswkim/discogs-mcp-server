@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { urlOrEmptySchema } from '../utils.js';
 import { ArtistReleaseSchema } from './artist.js';
-import { ImageSchema, PaginatedResponseSchema, QueryParamsSchema } from './common.js';
+import { ImageSchema, PaginatedResponseSchema, PaginationParamsSchema } from './common.js';
 
 /**
  * Schema for a label ID parameter
@@ -57,7 +57,7 @@ export const LabelSchema = z.object({
 /**
  * Schema for label releases parameters
  */
-export const LabelReleasesParamsSchema = LabelIdParamSchema.merge(QueryParamsSchema());
+export const LabelReleasesParamsSchema = LabelIdParamSchema.merge(PaginationParamsSchema);
 
 /**
  * Schema for label releases

@@ -4,6 +4,7 @@ import {
   CurrencyCodeSchema,
   ImageSchema,
   PaginatedResponseSchema,
+  PaginationParamsSchema,
   QueryParamsSchema,
 } from './common.js';
 
@@ -203,7 +204,7 @@ export const OrderEditParamsSchema = OrderIdParamSchema.extend({
   shipping: z.number().optional(),
 });
 
-export const OrderMessagesParamsSchema = QueryParamsSchema().merge(OrderIdParamSchema);
+export const OrderMessagesParamsSchema = PaginationParamsSchema.merge(OrderIdParamSchema);
 
 export const OrderMessagesResponseSchema = PaginatedResponseSchema(OrderMessageSchema, 'messages');
 

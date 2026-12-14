@@ -1277,14 +1277,6 @@ describe('Database Tools', () => {
                     label_id: { type: 'number' },
                     page: { type: 'integer', minimum: 1, maximum: 9007199254740991 },
                     per_page: { type: 'integer', minimum: 1, maximum: 100 },
-                    sort: {
-                      type: 'string',
-                      enum: [],
-                    },
-                    sort_order: {
-                      type: 'string',
-                      enum: ['asc', 'desc'],
-                    },
                   },
                   required: ['label_id'],
                 },
