@@ -1,5 +1,19 @@
 # discogs-mcp-server
 
+## 0.6.0
+
+### Minor Changes
+
+- feat: add MCP tool annotations (readOnlyHint, destructiveHint, idempotentHint, openWorldHint) to all tools ([#207](https://github.com/cswkim/discogs-mcp-server/pull/207))
+
+### Patch Changes
+
+- fix: tolerate collection items without folder_id ([`10b662f`](https://github.com/cswkim/discogs-mcp-server/commit/10b662f0f0bd1272fe129b4b840d75163f1d7965))
+
+- fix: add request timeout to prevent write operations from hanging ([#159](https://github.com/cswkim/discogs-mcp-server/pull/159))
+
+- fix: drop unusable sort params from unsortable endpoints ([#213](https://github.com/cswkim/discogs-mcp-server/pull/213))
+
 ## 0.5.7
 
 ### Patch Changes
