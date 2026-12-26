@@ -95,6 +95,25 @@ describe('UserInventoryService', () => {
       });
     });
 
+    it('should return owner-only listing fields', async () => {
+      const ownedInventory = {
+        ...mockInventoryResponse,
+        listings: [
+          {
+            ...mockInventoryResponse.listings[0],
+            quantity: 2,
+            weight: 230,
+            format_quantity: 1,
+            external_id: 'ref',
+            location: 'A1',
+          },
+        ],
+      };
+      (service as any).request.mockResolvedValueOnce(ownedInventory);
+
+      await expect(service.get({ username: 'testuser' })).resolves.toEqual(ownedInventory);
+    });
+
     it('should pass query parameters to the API', async () => {
       (service as any).request.mockResolvedValueOnce(mockInventoryResponse);
 
