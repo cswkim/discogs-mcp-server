@@ -1,5 +1,11 @@
 # discogs-mcp-server
 
+## 0.6.1
+
+### Patch Changes
+
+- fix: return owner-only listing fields, support listing quantity, and preserve it on update ([#221](https://github.com/cswkim/discogs-mcp-server/pull/221))
+
 ## 0.6.0
 
 ### Minor Changes
