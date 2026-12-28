@@ -153,6 +153,12 @@ export const ListingSchema = z.object({
     shipping: z.string(),
   }),
   release: ListingReleaseSchema,
+  // Only returned when the authenticated user owns the listing
+  quantity: z.number().int().nullable().optional(),
+  weight: z.union([z.number(), z.string()]).nullable().optional(),
+  format_quantity: z.union([z.number(), z.string()]).nullable().optional(),
+  external_id: z.string().nullable().optional(),
+  location: z.string().nullable().optional(),
 });
 
 /**
@@ -177,6 +183,7 @@ export const ListingNewParamsSchema = z.object({
   comments: z.string().optional(),
   allow_offers: z.boolean().optional(),
   status: SaleStatusSchema,
+  quantity: z.number().int().min(1).optional().describe('Number of copies for sale'),
   external_id: z.string().optional(),
   location: z.string().optional(),
   weight: z.number().optional(),
@@ -188,7 +195,14 @@ export const ListingNewResponseSchema = z.object({
   resource_url: z.string().url(),
 });
 
-export const ListingUpdateParamsSchema = ListingIdParamSchema.merge(ListingNewParamsSchema);
+export const ListingUpdateParamsSchema = ListingIdParamSchema.merge(ListingNewParamsSchema).extend({
+  quantity: z
+    .number()
+    .int()
+    .min(1)
+    .optional()
+    .describe('Number of copies for sale. If omitted, the current quantity is kept'),
+});
 
 export const OrderIdParamSchema = z.object({
   order_id: z.number(),

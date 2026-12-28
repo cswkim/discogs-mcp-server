@@ -272,7 +272,25 @@ export class MarketplaceService extends DiscogsService {
   }
 
   /**
+   * Get the current quantity of a listing owned by the authenticated user
+   */
+  private async getListingQuantity(listing_id: number): Promise<number> {
+    const listing = await this.request<Listing>(`/listings/${listing_id}`);
+
+    if (typeof listing?.quantity !== 'number') {
+      throw new Error(
+        'could not read the current quantity, so nothing was changed. Provide quantity explicitly to update this listing',
+      );
+    }
+
+    return listing.quantity;
+  }
+
+  /**
    * Update a marketplace listing
+   *
+   * Discogs can reset a listing's quantity to 1 when an edit leaves it out, so the
+   * current quantity is looked up and sent when the caller doesn't provide one.
    *
    * @param params - Parameters containing the listing ID and the listing data
    * @throws {DiscogsAuthenticationError} If the user is not authenticated
@@ -281,9 +299,11 @@ export class MarketplaceService extends DiscogsService {
    */
   async updateListing({ listing_id, ...body }: ListingUpdateParams): Promise<void> {
     try {
+      const quantity = body.quantity ?? (await this.getListingQuantity(listing_id));
+
       await this.request<void>(`/listings/${listing_id}`, {
         method: 'POST',
-        body,
+        body: { ...body, quantity },
       });
     } catch (error) {
       if (isDiscogsError(error)) {

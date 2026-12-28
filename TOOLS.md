@@ -376,6 +376,7 @@
 - Pagination information (page, pages, items count)
 - List of listings, each containing:
   - Listing details (ID, status, condition, price)
+  - Owner-only details, for your own inventory (`quantity`, `weight`, `format_quantity`, `external_id`, `location`)
   - Release information (ID, description, artist, title)
   - Seller information (ID, username, stats)
   - Shipping and payment details
@@ -387,7 +388,7 @@
 - `listing_id` (integer, required): The ID of the listing to get
 - `curr_abbr` (string, optional): Currency code (USD, GBP, EUR, CAD, AUD, JPY, CHF, MXN, BRL, NZD, SEK, ZAR)
 
-**Returns**: Listing information as JSON string
+**Returns**: Listing information as JSON string. For your own listings, this includes `quantity`, `weight`, `format_quantity`, `external_id` and `location`
 
 #### `create_marketplace_listing`
 **Description**: Create a new marketplace listing
@@ -398,7 +399,8 @@
 - `price` (number, required): Price of the item
 - `status` (string, required): Status of the listing (For Sale, Expired, Draft)
 - `sleeve_condition` (string, optional): Condition of the sleeve (Mint (M), Near Mint (NM or M-), Very Good Plus (VG+), Very Good (VG), Good Plus (G+), Good (G), Fair (F), Poor (P), Generic, Not Graded, No Cover)
-- `format_quantity` (number, optional): Number of items
+- `quantity` (integer, optional): Number of copies for sale (minimum: 1)
+- `format_quantity` (number, optional): Number of items the listing counts as when calculating shipping
 - `comments` (string, optional): Comments about the listing
 - `allow_offers` (boolean, optional): Whether to allow offers
 - `external_id` (string, optional): External ID for the listing
@@ -417,7 +419,8 @@
 - `price` (number, required): Price of the item
 - `status` (string, required): Status of the listing (For Sale, Expired, Draft)
 - `sleeve_condition` (string, optional): Condition of the sleeve (Mint (M), Near Mint (NM or M-), Very Good Plus (VG+), Very Good (VG), Good Plus (G+), Good (G), Fair (F), Poor (P), Generic, Not Graded, No Cover)
-- `format_quantity` (number, optional): Number of items
+- `quantity` (integer, optional): Number of copies for sale (minimum: 1). If omitted, the current quantity is kept
+- `format_quantity` (number, optional): Number of items the listing counts as when calculating shipping
 - `comments` (string, optional): Comments about the listing
 - `allow_offers` (boolean, optional): Whether to allow offers
 - `external_id` (string, optional): External ID for the listing

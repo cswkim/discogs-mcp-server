@@ -122,6 +122,24 @@ describe('MarketplaceService', () => {
       });
     });
 
+    it('should send quantity when provided', async () => {
+      (service as any).request.mockResolvedValueOnce(mockListingNewResponse);
+      const params = {
+        release_id: 123,
+        condition: 'Very Good (VG)' as const,
+        price: 19.99,
+        status: 'For Sale' as const,
+        quantity: 3,
+      };
+
+      await service.createListing(params);
+
+      expect(service['request']).toHaveBeenCalledWith('/listings', {
+        method: 'POST',
+        body: params,
+      });
+    });
+
     it('should handle Discogs authentication errors properly', async () => {
       const discogsError = new Error('Discogs API Error');
       discogsError.name = 'DiscogsAuthenticationError';
@@ -208,6 +226,23 @@ describe('MarketplaceService', () => {
       expect(service['request']).toHaveBeenCalledWith('/listings/123', { params: {} });
     });
 
+    it.each([
+      { quantity: 2, weight: 230, format_quantity: 1, external_id: 'ref', location: 'A1' },
+      { quantity: 2, weight: 'auto', format_quantity: 'auto', external_id: '', location: '' },
+      {
+        quantity: null,
+        weight: null,
+        format_quantity: null,
+        external_id: null,
+        location: null,
+      },
+    ])('should return owner-only fields: %o', async (ownerFields) => {
+      const ownedListing = { ...mockListing, ...ownerFields };
+      (service as any).request.mockResolvedValueOnce(ownedListing);
+
+      await expect(service.getListing({ listing_id: 123 })).resolves.toEqual(ownedListing);
+    });
+
     it('should handle currency parameter', async () => {
       (service as any).request.mockResolvedValueOnce(mockListing);
 
@@ -241,6 +276,7 @@ describe('MarketplaceService', () => {
         price: 19.99,
         status: 'For Sale',
         format_quantity: 1,
+        quantity: 3,
       });
 
       expect(service['request']).toHaveBeenCalledWith('/listings/123', {
@@ -251,7 +287,41 @@ describe('MarketplaceService', () => {
           price: 19.99,
           status: 'For Sale',
           format_quantity: 1,
+          quantity: 3,
         },
+      });
+      expect(service['request']).toHaveBeenCalledTimes(1);
+    });
+
+    describe('when quantity is omitted', () => {
+      const body = {
+        release_id: 123,
+        condition: 'Very Good (VG)' as const,
+        price: 19.99,
+        status: 'For Sale' as const,
+      };
+
+      it('should preserve the current quantity', async () => {
+        (service as any).request
+          .mockResolvedValueOnce({ ...mockListing, quantity: 5 })
+          .mockResolvedValueOnce(undefined);
+
+        await service.updateListing({ listing_id: 123, ...body });
+
+        expect(service['request']).toHaveBeenNthCalledWith(1, '/listings/123');
+        expect(service['request']).toHaveBeenNthCalledWith(2, '/listings/123', {
+          method: 'POST',
+          body: { ...body, quantity: 5 },
+        });
+      });
+
+      it('should not update when the current quantity is unavailable', async () => {
+        (service as any).request.mockResolvedValueOnce(mockListing);
+
+        await expect(service.updateListing({ listing_id: 123, ...body })).rejects.toThrow(
+          'could not read the current quantity',
+        );
+        expect(service['request']).toHaveBeenCalledTimes(1);
       });
     });
 

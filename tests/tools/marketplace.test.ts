@@ -173,6 +173,12 @@ describe('Marketplace Tools', () => {
                       type: 'string',
                       enum: ['For Sale', 'Expired', 'Draft', 'Pending'],
                     },
+                    quantity: {
+                      type: 'integer',
+                      minimum: 1,
+                      maximum: Number.MAX_SAFE_INTEGER,
+                      description: 'Number of copies for sale',
+                    },
                     format_quantity: { type: 'number' },
                     comments: { type: 'string' },
                     allow_offers: { type: 'boolean' },
@@ -597,6 +603,13 @@ describe('Marketplace Tools', () => {
                     status: {
                       type: 'string',
                       enum: ['For Sale', 'Expired', 'Draft', 'Pending'],
+                    },
+                    quantity: {
+                      type: 'integer',
+                      minimum: 1,
+                      maximum: Number.MAX_SAFE_INTEGER,
+                      description:
+                        'Number of copies for sale. If omitted, the current quantity is kept',
                     },
                     format_quantity: { type: 'number' },
                     comments: { type: 'string' },
